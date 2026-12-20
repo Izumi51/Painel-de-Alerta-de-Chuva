@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: painel-de-alerta-de-chuva
+    runtime: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: gunicorn backend.app:app --bind 0.0.0.0:$PORT
