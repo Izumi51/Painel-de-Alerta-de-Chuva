@@ -1,0 +1,373 @@
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --border: #d8dee6;
+  --text: #1c2430;
+  --muted: #5b6778;
+  --primary: #144d8c;
+  --primary-hover: #0f3c6e;
+
+  --baixo-bg: #e8f5ee;
+  --baixo-text: #166534;
+  --moderado-bg: #fef7e0;
+  --moderado-text: #92400e;
+  --alto-bg: #ffedd5;
+  --alto-border: #ea580c;
+  --alto-text: #9a3412;
+  --muito-alto-bg: #fee2e2;
+  --muito-alto-border: #dc2626;
+  --muito-alto-text: #991b1b;
+  --sem-dados-bg: #eef1f5;
+  --sem-dados-text: #4b5563;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.cabecalho {
+  background-color: #0f2942;
+  color: #ffffff;
+  padding: 24px 0;
+  border-bottom: 4px solid #f59e0b;
+}
+
+.cabecalho-orgao {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #cbd5e1;
+}
+
+.cabecalho h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.cabecalho-subtitulo {
+  margin: 8px 0 0;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+}
+
+main.container {
+  padding-top: 24px;
+  padding-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+}
+
+.busca-form {
+  display: flex;
+  gap: 10px;
+}
+
+.busca-form input {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid #b8c2d0;
+  border-radius: 6px;
+}
+
+.busca-form input:focus {
+  outline: 2px solid #93c5fd;
+  border-color: var(--primary);
+}
+
+.busca-form button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--primary);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.busca-form button:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.busca-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dica-busca {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.mensagem-status {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+}
+
+.mensagem-status.info {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e40af;
+}
+
+.mensagem-status.aviso {
+  background-color: #fefce8;
+  border-color: #fde68a;
+  color: #854d0e;
+}
+
+.mensagem-status.erro {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.resultados-bloco {
+  margin-top: 16px;
+}
+
+.resultados-titulo {
+  margin: 0 0 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.lista-cidades {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-cidade {
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  background-color: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-cidade:hover {
+  background-color: #eef4fb;
+  border-color: var(--primary);
+}
+
+.btn-cidade.selecionada {
+  background-color: #e0edff;
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+.cidade-coords {
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.previsao-label {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.previsao-topo h2 {
+  margin: 2px 0 0;
+}
+
+.banner-resumo {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border-left: 5px solid transparent;
+}
+
+.banner-resumo.tranquilo {
+  background-color: var(--baixo-bg);
+  border-left-color: #16a34a;
+  color: var(--baixo-text);
+}
+
+.banner-resumo.alerta {
+  background-color: var(--muito-alto-bg);
+  border-left-color: var(--muito-alto-border);
+  color: var(--muito-alto-text);
+}
+
+.banner-titulo {
+  margin: 0 0 4px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.banner-texto {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.tabela-wrapper {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+.tabela-previsao {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabela-previsao th,
+.tabela-previsao td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.tabela-previsao th {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background-color: #f8fafc;
+}
+
+.tabela-previsao tr.linha-alto {
+  background-color: #fff7ed;
+}
+
+.tabela-previsao tr.linha-alto td:first-child {
+  border-left: 4px solid var(--alto-border);
+}
+
+.tabela-previsao tr.linha-muito-alto {
+  background-color: #fef2f2;
+  font-weight: 600;
+}
+
+.tabela-previsao tr.linha-muito-alto td:first-child {
+  border-left: 4px solid var(--muito-alto-border);
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.risco-baixo {
+  background-color: var(--baixo-bg);
+  color: var(--baixo-text);
+}
+
+.risco-moderado {
+  background-color: var(--moderado-bg);
+  color: var(--moderado-text);
+}
+
+.risco-alto {
+  background-color: var(--alto-bg);
+  color: var(--alto-text);
+}
+
+.risco-muito-alto {
+  background-color: var(--muito-alto-bg);
+  color: var(--muito-alto-text);
+}
+
+.risco-sem-dados {
+  background-color: var(--sem-dados-bg);
+  color: var(--sem-dados-text);
+}
+
+.legenda {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.legenda-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 600px) {
+  .busca-form {
+    flex-direction: column;
+  }
+
+  .btn-cidade {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

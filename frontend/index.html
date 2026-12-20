@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Defesa Civil — Painel de Alerta de Chuva</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="container">
+      <p class="cabecalho-orgao">Monitoramento Preventivo • Defesa Civil</p>
+      <h1>Painel de Alerta de Chuva</h1>
+      <p class="cabecalho-subtitulo">
+        Consulte qualquer município brasileiro para acompanhar a previsão de chuva dos próximos 7 dias e o nível de risco diário.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card busca-card" aria-labelledby="titulo-busca">
+      <h2 id="titulo-busca">Buscar município</h2>
+      <form id="form-busca" class="busca-form" novalidate>
+        <label for="input-cidade" class="sr-only">Nome da cidade</label>
+        <input
+          id="input-cidade"
+          type="text"
+          name="nome"
+          placeholder="Ex.: Petrópolis, Santa Maria, Blumenau..."
+          autocomplete="off"
+          required
+        >
+        <button id="btn-buscar" type="submit">Buscar</button>
+      </form>
+      <p class="dica-busca">
+        Digite pelo menos 2 caracteres e escolha manualmente o município desejado na lista de resultados.
+      </p>
+
+      <div id="status-busca" class="mensagem-status oculto" role="status" aria-live="polite"></div>
+
+      <div id="bloco-resultados" class="resultados-bloco oculto">
+        <p class="resultados-titulo">Selecione o município:</p>
+        <ul id="lista-cidades" class="lista-cidades"></ul>
+      </div>
+    </section>
+
+    <section id="secao-previsao" class="card previsao-card oculto" aria-labelledby="titulo-cidade">
+      <div class="previsao-topo">
+        <div>
+          <p class="previsao-label">Município selecionado</p>
+          <h2 id="titulo-cidade"></h2>
+        </div>
+      </div>
+
+      <div id="status-previsao" class="mensagem-status oculto" role="status" aria-live="polite"></div>
+
+      <div id="banner-resumo" class="banner-resumo oculto" role="alert">
+        <p id="banner-titulo" class="banner-titulo"></p>
+        <p id="banner-texto" class="banner-texto"></p>
+      </div>
+
+      <div id="tabela-wrapper" class="tabela-wrapper oculto">
+        <table class="tabela-previsao">
+          <thead>
+            <tr>
+              <th scope="col">Data</th>
+              <th scope="col">Chuva prevista</th>
+              <th scope="col">Probabilidade</th>
+              <th scope="col">Temp. máxima</th>
+              <th scope="col">Nível de risco</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-previsao"></tbody>
+        </table>
+      </div>
+
+      <div class="legenda" aria-label="Legenda de classificação de risco">
+        <span class="legenda-item"><span class="badge risco-baixo">baixo</span> até 10 mm</span>
+        <span class="legenda-item"><span class="badge risco-moderado">moderado</span> &gt; 10 a 30 mm</span>
+        <span class="legenda-item"><span class="badge risco-alto">alto</span> &gt; 30 a 50 mm</span>
+        <span class="legenda-item"><span class="badge risco-muito-alto">muito alto</span> &gt; 50 mm</span>
+        <span class="legenda-item"><span class="badge risco-sem-dados">sem dados</span> indisponível</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
