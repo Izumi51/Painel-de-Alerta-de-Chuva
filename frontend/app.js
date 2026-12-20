@@ -70,6 +70,86 @@ function classeRisco(risco) {
   return "risco-sem-dados";
 }
 
+function classificarRisco(mm) {
+  if (mm === null || mm === undefined || typeof mm === "boolean") {
+    return "sem dados";
+  }
+  const valor = Number(mm);
+  if (!Number.isFinite(valor) || valor < 0) {
+    return "sem dados";
+  }
+  if (valor <= 10) return "baixo";
+  if (valor <= 30) return "moderado";
+  if (valor <= 50) return "alto";
+  return "muito alto";
+}
+
+async function buscarCidadesDiretaOpenMeteo(termo) {
+  const params = new URLSearchParams({
+    name: termo,
+    count: "5",
+    language: "pt",
+    countryCode: "BR",
+  });
+  const resp = await fetch(
+    `https://geocoding-api.open-meteo.com/v1/search?${params.toString()}`
+  );
+  if (!resp.ok) {
+    throw new Error(`Open-Meteo geocoding HTTP ${resp.status}`);
+  }
+  const dados = await resp.json();
+  const resultados = Array.isArray(dados.results) ? dados.results : [];
+  return resultados.map((item) => ({
+    id: item.id,
+    nome: item.name,
+    estado: item.admin1,
+    latitude: item.latitude,
+    longitude: item.longitude,
+  }));
+}
+
+async function buscarPrevisaoDiretaOpenMeteo(lat, lon) {
+  const params = new URLSearchParams({
+    latitude: String(lat),
+    longitude: String(lon),
+    daily:
+      "precipitation_sum,precipitation_probability_max,temperature_2m_max",
+    timezone: "America/Sao_Paulo",
+    forecast_days: "7",
+  });
+  const resp = await fetch(
+    `https://api.open-meteo.com/v1/forecast?${params.toString()}`
+  );
+  if (!resp.ok) {
+    throw new Error(`Open-Meteo forecast HTTP ${resp.status}`);
+  }
+  const dados = await resp.json();
+  const daily = dados.daily || {};
+  const datas = Array.isArray(daily.time) ? daily.time : [];
+  const chuvas = Array.isArray(daily.precipitation_sum)
+    ? daily.precipitation_sum
+    : [];
+  const probs = Array.isArray(daily.precipitation_probability_max)
+    ? daily.precipitation_probability_max
+    : [];
+  const temps = Array.isArray(daily.temperature_2m_max)
+    ? daily.temperature_2m_max
+    : [];
+
+  return datas.map((data, i) => {
+    const chuvaMm = i < chuvas.length ? chuvas[i] : null;
+    const probPct = i < probs.length ? probs[i] : null;
+    const tempMax = i < temps.length ? temps[i] : null;
+    return {
+      data,
+      chuva_mm: chuvaMm,
+      probabilidade_pct: probPct,
+      temp_max_c: tempMax,
+      risco: classificarRisco(chuvaMm),
+    };
+  });
+}
+
 function renderizarCidades(cidades) {
   listaCidades.replaceChildren();
 
@@ -195,16 +275,33 @@ async function carregarPrevisao(cidade) {
     const resposta = await fetch(`/api/previsao?${params.toString()}`);
     const dados = await resposta.json().catch(() => ({}));
 
+    let dias;
     if (!resposta.ok) {
-      mostrarMensagem(
-        statusPrevisao,
-        dados.erro || "Não foi possível obter a previsão do tempo.",
-        "erro"
-      );
-      return;
+      if ([429, 502, 503, 504].includes(resposta.status)) {
+        try {
+          dias = await buscarPrevisaoDiretaOpenMeteo(
+            cidade.latitude,
+            cidade.longitude
+          );
+        } catch (_fallbackErr) {
+          mostrarMensagem(
+            statusPrevisao,
+            dados.erro || "Não foi possível obter a previsão do tempo.",
+            "erro"
+          );
+          return;
+        }
+      } else {
+        mostrarMensagem(
+          statusPrevisao,
+          dados.erro || "Não foi possível obter a previsão do tempo.",
+          "erro"
+        );
+        return;
+      }
+    } else {
+      dias = Array.isArray(dados.dias) ? dados.dias : [];
     }
-
-    const dias = Array.isArray(dados.dias) ? dados.dias : [];
     if (dias.length === 0) {
       mostrarMensagem(
         statusPrevisao,
@@ -250,16 +347,30 @@ formBusca.addEventListener("submit", async (evento) => {
     const resposta = await fetch(`/api/cidades?${params.toString()}`);
     const dados = await resposta.json().catch(() => ({}));
 
+    let cidades;
     if (!resposta.ok) {
-      mostrarMensagem(
-        statusBusca,
-        dados.erro || "Não foi possível concluir a busca de cidades.",
-        "erro"
-      );
-      return;
+      if ([429, 502, 503, 504].includes(resposta.status)) {
+        try {
+          cidades = await buscarCidadesDiretaOpenMeteo(termo);
+        } catch (_fallbackErr) {
+          mostrarMensagem(
+            statusBusca,
+            dados.erro || "Não foi possível concluir a busca de cidades.",
+            "erro"
+          );
+          return;
+        }
+      } else {
+        mostrarMensagem(
+          statusBusca,
+          dados.erro || "Não foi possível concluir a busca de cidades.",
+          "erro"
+        );
+        return;
+      }
+    } else {
+      cidades = Array.isArray(dados.cidades) ? dados.cidades : [];
     }
-
-    const cidades = Array.isArray(dados.cidades) ? dados.cidades : [];
     if (cidades.length === 0) {
       mostrarMensagem(
         statusBusca,
