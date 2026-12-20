@@ -1,11 +1,13 @@
 # Painel de Alerta de Chuva — Defesa Civil
 
+> **Créditos e origem do projeto:** Este repositório é uma **melhoria autorizada** do projeto original desenvolvido por **Natan Rezende Kiffer Magalhães**, disponível em: https://github.com/Natanrezendee/avf5pjs-p06-23204708360030
+
 | | |
 | :--- | :--- |
-| **Aluno** | Natan Rezende Kiffer Magalhães |
-| **Matrícula** | 23204708360030 |
+| **Autor do projeto original** | Natan Rezende Kiffer Magalhães |
+| **Repositório original** | [Natanrezendee/avf5pjs-p06-23204708360030](https://github.com/Natanrezendee/avf5pjs-p06-23204708360030) |
 | **Projeto** | P06 — Alerta de chuva forte para a Defesa Civil |
-| **Avaliação** | AVF5 PJS (desenvolvido com apoio do Google Antigravity) |
+| **Avaliação original** | AVF5 PJS (desenvolvido com apoio do Google Antigravity) |
 
 ## Descrição do problema
 
